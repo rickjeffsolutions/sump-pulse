@@ -1,0 +1,107 @@
+# sump-pulse .gitignore
+# last touched: 2026-01-09 ~2am, sleep is for people without flooded basements
+# voir aussi: the cursed folder (DO NOT TOUCH, ask Renata if you must)
+
+# --- secrets / keys / oh god please no ---
+.env
+.env.*
+!.env.example
+config/secrets.yml
+config/secrets.*.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service_account*.json
+# TODO: grep the whole repo for oai_key_ before the next sprint review, Tomasz found one last week
+# ich schwöre, wir drehen einen ganzen Scan dazu — JIRA-3341
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+pip-debug.log
+
+# --- node (firmware dashboard thing Kenji is building) ---
+node_modules/
+npm-debug.log*
+yarn-error.log
+.yarn/
+.pnpm-debug.log
+dist/
+.next/
+
+# --- sensor output / data dumps ---
+# these get MASSIVE fast, learned that the hard way in production (CR-2291)
+data/raw/
+data/processed/
+sensor_dumps/
+*.sensor.csv
+*.flood_log
+readings_*.csv
+export_*.json
+# нет, серьёзно, не коммить эти файлы — Dmitri сказал в марте
+alerts_archive/
+
+# --- compiled / build artifacts ---
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+*.class
+target/
+out/
+*.wasm
+firmware/build/
+
+# --- the /cursed folder ---
+# nobody talks about it. if you need to know, you already know.
+# blocked since 2025-11-03, see ticket #441
+cursed/
+
+# --- IDEs / editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.vs/
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+
+# --- testing / coverage ---
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+*.lcov
+.nyc_output/
+
+# --- misc ---
+tmp/
+temp/
+scratch/
+# pourquoi est-ce que j'ai un dossier "scratch2"? je sais pas. ne pas supprimer
+scratch2/
+*.bak
+*.orig
+dump.rdb
+*.sqlite3
+*.db
